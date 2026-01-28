@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الكورسات | امتحان مفاتيح الجهد المنخفض والمتوسط</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* أنماط CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* أنماط صفحة الدخول */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            max-width: 800px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .logo i {
+            margin-left: 15px;
+            font-size: 2.5rem;
+            color: #f1c40f;
+        }
+
+        .login-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+
+        .login-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            transition: var(--transition);
+        }
+
+        .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .exam-info {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-right: 5px solid var(--secondary);
+        }
+
+        .exam-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .exam-info h3 i {
+            margin-left: 10px;
+        }
+
+        .exam-info ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+
+        .exam-info li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .exam-info li i {
+            color: var(--success);
+            margin-left: 10px;
+            margin-top: 3px;
+        }
+
+        .login-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .password-hint {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        /* أنماط صفحة الامتحان */
+        .exam-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .exam-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .exam-title {
+            flex: 1;
+        }
+
+        .exam-title h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .exam-title h2 {
+            font-size: 1.3rem;
+            color: #f1c40f;
+            font-weight: 400;
+        }
+
+        .exam-info-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: left;
+        }
+
+        .exam-info-bar div {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .exam-info-bar i {
+            margin-left: 8px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #34495e;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #f1c40f;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .exam-body {
+            padding: 30px;
+        }
+
+        .question-container {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            border-right: 5px solid var(--secondary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .question-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: #eef5ff;
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .option:hover {
+            border-color: var(--secondary);
+            background-color: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: var(--secondary);
+            background-color: #e3f2fd;
+        }
+
+        .option-label {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f1f1;
+            border-radius: 50%;
+            margin-left: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-label {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .exam-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-top: 2px solid #eee;
+            background-color: #f8f9fa;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 1rem;
+            width: auto;
+        }
+
+        .timer {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: #fff;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: 2px solid #eee;
+        }
+
+        .timer i {
+            margin-left: 8px;
+            color: var(--warning);
+        }
+
+        /* أنماط صفحة النتائج والانتقال */
+        .result-container, .transition-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            max-width: 700px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .result-header, .transition-header {
+            margin-bottom: 30px;
+        }
+
+        .result-icon, .transition-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .success .result-icon {
+            color: var(--success);
+        }
+
+        .failure .result-icon {
+            color: var(--danger);
+        }
+
+        .transition-icon {
+            color: var(--secondary);
+        }
+
+        .result-title, .transition-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .result-message, .transition-message {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .score-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .score-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .score-label {
+            font-weight: 500;
+        }
+
+        .score-value {
+            font-weight: 700;
+        }
+
+        .success .score-value {
+            color: var(--success);
+        }
+
+        .failure .score-value {
+            color: var(--danger);
+        }
+
+        .result-details {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .result-details h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .retry-info {
+            background-color: #fff8e1;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+            border-right: 5px solid var(--warning);
+        }
+
+        .retry-info i {
+            color: var(--warning);
+            margin-left: 10px;
+        }
+
+        /* أنماط الاستجابة للجوال */
+        @media (max-width: 768px) {
+            .exam-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .exam-info-bar {
+                align-items: flex-start;
+                margin-top: 15px;
+            }
+            
+            .exam-footer {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .navigation-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .timer {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .login-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .login-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .result-container, .transition-container {
+                padding: 25px;
+                margin: 20px;
+            }
+        }
+
+        /* أنماط الرسائل */
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border-right: 5px solid var(--success);
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-right: 5px solid var(--danger);
+        }
+
+        .message.warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border-right: 5px solid var(--warning);
+        }
+
+        .message .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        .message .close-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة الدخول -->
+    <div id="loginPage" class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <h1>معرض الكورسات</h1>
+                </div>
+                <h2>امتحان مفاتيح الجهد المنخفض والمتوسط</h2>
+                <p>امتحان تقني متخصص - 50 سؤال</p>
+            </div>
+            
+            <div class="login-box">
+                <div class="exam-info">
+                    <h3><i class="fas fa-info-circle"></i> معلومات الامتحان</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> الامتحان يتكون من جزئين (25 سؤال لكل جزء)</li>
+                        <li><i class="fas fa-check-circle"></i> يجب الإجابة على 20 سؤال صحيح على الأقل في الجزء الأول للمرور للجزء الثاني</li>
+                        <li><i class="fas fa-check-circle"></i> مدة الامتحان غير محدودة ولكن يفضل الإجابة في وقت معقول</li>
+                        <li><i class="fas fa-check-circle"></i> سيتم احتساب النتيجة النهائية من 50 درجة</li>
+                        <li><i class="fas fa-check-circle"></i> النجاح يحتاج إلى 70% على الأقل من الدرجة الكلية</li>
+                    </ul>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="userName"><i class="fas fa-user"></i> الاسم الكامل</label>
+                        <input type="text" id="userName" class="form-control" placeholder="أدخل اسمك الثلاثي" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                        <div class="password-hint">كلمة المرور: 123</div>
+                    </div>
+                    
+                    <button id="loginBtn" class="btn">بدء الامتحان <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+            
+            <div class="exam-info" style="margin-top: 30px; max-width: 500px;">
+                <h3><i class="fas fa-lightbulb"></i> نصائح هامة</h3>
+                <ul>
+                    <li><i class="fas fa-exclamation-triangle"></i> تأكد من اتصال الإنترنت قبل البدء</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> لا تقم بتحديث الصفحة أثناء الامتحان</li>
+                    <li><i class="fas fa-exclamation-triangle"></i> يمكنك العودة وتغيير الإجابات قبل إنهاء الجزء</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الجزء الأول من الامتحان -->
+    <div id="examPart1" class="container hidden">
+        <div class="exam-container">
+            <div class="exam-header">
+                <div class="exam-title">
+                    <h1>معرض الكورسات</h1>
+                    <h2>الجزء الأول: أساسيات أنظمة القدرة الكهربائية</h2>
+                </div>
+                <div class="exam-info-bar">
+                    <div><i class="fas fa-user"></i> <span id="currentUserName">الممتحن</span></div>
+                    <div><i class="fas fa-question-circle"></i> السؤال <span id="currentQuestionNum">1</span> من 25</div>
+                </div>
+                <div class="progress-container">
+                    <div id="progressBar" class="progress-bar" style="width: 4%;"></div>
+                </div>
+            </div>
+            
+            <div class="exam-body">
+                <div id="questionContainer">
+                    <!-- سيتم ملء الأسئلة هنا بواسطة الجافاسكريبت -->
+                </div>
+            </div>
+            
+            <div class="exam-footer">
+                <div class="navigation-buttons">
+                    <button id="prevBtn" class="btn btn-small"><i class="fas fa-arrow-right"></i> السابق</button>
+                    <button id="nextBtn" class="btn btn-small">التالي <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <div class="timer">
+                    <i class="fas fa-clock"></i> <span id="timerText">غير محدد</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة الانتقال بعد الجزء الأول -->
+    <div id="transitionPage" class="container hidden">
+        <div class="transition-container">
+            <div class="transition-header">
+                <div class="transition-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <h1 class="transition-title">نتيجة الجزء الأول</h1>
+                <p class="transition-message" id="transitionMessage">جاري حساب درجتك...</p>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-row">
+                    <div class="score-label">عدد الأسئلة:</div>
+                    <div class="score-value">25</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">الإجابات الصحيحة:</div>
+                    <div class="score-value" id="part1Correct">0</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">الدرجة:</div>
+                    <div class="score-value" id="part1Score">0/25</div>
+                </div>
+            </div>
+            
+            <div id="successTransition" class="hidden">
+                <div class="message success">
+                    <div><i class="fas fa-check-circle"></i> <strong>مبروك!</strong> لقد نجحت في الجزء الأول ويمكنك الانتقال للجزء الثاني.</div>
+                </div>
+                <button id="continueToPart2" class="btn btn-success">الانتقال للجزء الثاني <i class="fas fa-arrow-left"></i></button>
+            </div>
+            
+            <div id="failureTransition" class="hidden">
+                <div class="message error">
+                    <div><i class="fas fa-times-circle"></i> <strong>للأسف!</strong> لم تحصل على الدرجة المطلوبة للانتقال للجزء الثاني.</div>
+                </div>
+                <div class="retry-info">
+                    <h3><i class="fas fa-redo"></i> إعادة المحاولة</h3>
+                    <p>للانتقال للجزء الثاني يجب أن تجيب على 20 سؤال صحيح على الأقل في الجزء الأول.</p>
+                </div>
+                <button id="retryPart1" class="btn btn-warning">إعادة الجزء الأول <i class="fas fa-redo"></i></button>
+                <button id="backToLogin" class="btn" style="margin-top: 15px;">العودة للصفحة الرئيسية</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الجزء الثاني من الامتحان -->
+    <div id="examPart2" class="container hidden">
+        <div class="exam-container">
+            <div class="exam-header">
+                <div class="exam-title">
+                    <h1>معرض الكورسات</h1>
+                    <h2>الجزء الثاني: مفاتيح الجهد المنخفض والمتوسط</h2>
+                </div>
+                <div class="exam-info-bar">
+                    <div><i class="fas fa-user"></i> <span id="currentUserName2">الممتحن</span></div>
+                    <div><i class="fas fa-question-circle"></i> السؤال <span id="currentQuestionNum2">26</span> من 50</div>
+                </div>
+                <div class="progress-container">
+                    <div id="progressBar2" class="progress-bar" style="width: 52%;"></div>
+                </div>
+            </div>
+            
+            <div class="exam-body">
+                <div id="questionContainer2">
+                    <!-- سيتم ملء الأسئلة هنا بواسطة الجافاسكريبت -->
+                </div>
+            </div>
+            
+            <div class="exam-footer">
+                <div class="navigation-buttons">
+                    <button id="prevBtn2" class="btn btn-small"><i class="fas fa-arrow-right"></i> السابق</button>
+                    <button id="nextBtn2" class="btn btn-small">التالي <i class="fas fa-arrow-left"></i></button>
+                </div>
+                <div class="timer">
+                    <i class="fas fa-clock"></i> <span id="timerText2">غير محدد</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة النتائج النهائية -->
+    <div id="resultPage" class="container hidden">
+        <div class="result-container">
+            <div class="result-header">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h1 class="result-title" id="finalResultTitle">نتيجة الامتحان</h1>
+                <p class="result-message" id="finalResultMessage">جاري حساب نتيجتك النهائية...</p>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-row">
+                    <div class="score-label">الاسم:</div>
+                    <div class="score-value" id="finalUserName">الممتحن</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">درجة الجزء الأول:</div>
+                    <div class="score-value" id="finalPart1Score">0/25</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">درجة الجزء الثاني:</div>
+                    <div class="score-value" id="finalPart2Score">0/25</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">الدرجة النهائية:</div>
+                    <div class="score-value" id="finalTotalScore">0/50</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">النسبة المئوية:</div>
+                    <div class="score-value" id="finalPercentage">0%</div>
+                </div>
+                <div class="score-row">
+                    <div class="score-label">حالة الامتحان:</div>
+                    <div class="score-value" id="finalStatus">غير محدد</div>
+                </div>
+            </div>
+            
+            <div id="successResult" class="hidden">
+                <div class="message success">
+                    <div><i class="fas fa-check-circle"></i> <strong>تهانينا!</strong> لقد نجحت في الامتحان بنجاح.</div>
+                </div>
+                <div class="result-details">
+                    <h3><i class="fas fa-star"></i> ملاحظات</h3>
+                    <p>يمكنك طباعة هذه الصفحة كدليل على اجتيازك للامتحان.</p>
+                </div>
+            </div>
+            
+            <div id="failureResult" class="hidden">
+                <div class="message error">
+                    <div><i class="fas fa-times-circle"></i> <strong>للأسف!</strong> لم تحقق النسبة المطلوبة للنجاح في الامتحان.</div>
+                </div>
+                <div class="result-details">
+                    <h3><i class="fas fa-lightbulb"></i> نصائح للتحسين</h3>
+                    <p>ننصحك بمراجعة المواد الدراسية وإعادة الامتحان مرة أخرى.</p>
+                </div>
+            </div>
+            
+            <button id="restartExam" class="btn btn-warning">إعادة الامتحان من البداية <i class="fas fa-redo"></i></button>
+            <button id="newExam" class="btn" style="margin-top: 15px;">امتحان جديد باسم آخر</button>
+        </div>
+    </div>
+
+    <!-- الجافاسكريبت -->
+    <script>
+        // تعريف المتغيرات العامة
+        let currentUser = "";
+        let currentPart = 1;
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(50).fill(null);
+        let startTime;
+        let examTimer;
+        
+        // تعريف الأسئلة (50 سؤال)
+        const questions = [
+            // الجزء الأول: الأسئلة 1-25
+            {
+                question: "1. ما الهدف الأساسي من نظام القدرة الكهربائية؟",
+                options: [
+                    "A) تخزين الطاقة",
+                    "B) توليد ونقل وتوزيع الطاقة بشكل آمن وفعال",
+                    "C) تقليل الجهد فقط",
+                    "D) التحكم في المحركات"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "2. يتكون نظام القدرة الكهربائية من عدد مراحل رئيسية يساوي:",
+                options: [
+                    "A) مرحلتين",
+                    "B) ثلاث مراحل",
+                    "C) أربع مراحل",
+                    "D) خمس مراحل"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "3. أي مرحلة يتم فيها رفع الجهد لتقليل الفواقد؟",
+                options: [
+                    "A) التوليد",
+                    "B) التوزيع",
+                    "C) النقل",
+                    "D) الاستهلاك"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "4. الجهد المستخدم عادة في المنازل هو:",
+                options: [
+                    "A) 11 kV",
+                    "B) 33 kV",
+                    "C) 400/230 V",
+                    "D) 132 kV"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "5. الجهد المتوسط يصنف عادة في المدى:",
+                options: [
+                    "A) أقل من 1 kV",
+                    "B) من 1 kV إلى 33 kV",
+                    "C) من 33 kV إلى 220 kV",
+                    "D) أعلى من 220 kV"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "6. محطات التوليد الحرارية تعتمد أساسًا على:",
+                options: [
+                    "A) الرياح",
+                    "B) المياه",
+                    "C) احتراق الوقود",
+                    "D) الخلايا الشمسية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "7. زمن بدء تشغيل المحطات البخارية يكون:",
+                options: [
+                    "A) فوري",
+                    "B) سريع جدًا",
+                    "C) متوسط",
+                    "D) بطيء جدًا"
+                ],
+                correctAnswer: 3
+            },
+            {
+                question: "8. أي محطة تستخدم غالبًا في Peak Load؟",
+                options: [
+                    "A) بخارية",
+                    "B) نووية",
+                    "C) غازية",
+                    "D) مائية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "9. الكفاءة الكلية لمحطات Combined Cycle تصل تقريبًا إلى:",
+                options: [
+                    "A) 30%",
+                    "B) 40%",
+                    "C) 55–60%",
+                    "D) 75%"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "10. مصدر الطاقة في المحطات المائية هو:",
+                options: [
+                    "A) حرارة الأرض",
+                    "B) الرياح",
+                    "C) طاقة وضع المياه",
+                    "D) الوقود الأحفوري"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "11. الجهود المستخدمة في خطوط النقل الهوائية عادة:",
+                options: [
+                    "A) 11 kV",
+                    "B) 33 kV",
+                    "C) 132–400 kV",
+                    "D) 400 V"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "12. وظيفة محطات التحويل الأساسية هي:",
+                options: [
+                    "A) توليد الكهرباء",
+                    "B) تخزين الطاقة",
+                    "C) ربط وتحويل الجهود",
+                    "D) تحسين معامل القدرة"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "13. أي مما يلي يوجد داخل Substation؟",
+                options: [
+                    "A) محركات",
+                    "B) Switchgear",
+                    "C) خلايا شمسية",
+                    "D) بطاريات فقط"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "14. نظام التوزيع يغذي عادة:",
+                options: [
+                    "A) محطات التوليد",
+                    "B) محطات النقل",
+                    "C) المستهلكين النهائيين",
+                    "D) خطوط الربط الدولية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "15. الجهد المنخفض يُستخدم غالبًا في:",
+                options: [
+                    "A) شبكات النقل",
+                    "B) المصانع الثقيلة",
+                    "C) المنازل والمباني",
+                    "D) محطات الربط"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "16. الهدف من ترتيب الباسبارات هو:",
+                options: [
+                    "A) زيادة الفواقد",
+                    "B) تحسين الاستمرارية والمرونة",
+                    "C) تقليل عدد القواطع",
+                    "D) رفع الجهد"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "17. أكبر عيب في Single Busbar Arrangement هو:",
+                options: [
+                    "A) التكلفة العالية",
+                    "B) التعقيد",
+                    "C) خروج المحطة بالكامل عند العطل",
+                    "D) كثرة القواطع"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "18. أي نظام باسبارات يوفر أعلى مرونة تشغيلية؟",
+                options: [
+                    "A) Single Busbar",
+                    "B) Ring Bus",
+                    "C) One and a Half Breaker",
+                    "D) Sectionalized Bus"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "19. نظام Ring Bus مناسب عادة لمحطات تحتوي على:",
+                options: [
+                    "A) أكثر من 20 دائرة",
+                    "B) دائرتين فقط",
+                    "C) 4–6 دوائر",
+                    "D) شبكة وطنية"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "20. نظام Mesh Bus يتميز بـ:",
+                options: [
+                    "A) بساطة الحماية",
+                    "B) تكلفة منخفضة",
+                    "C) استمرارية عالية",
+                    "D) عدم وجود قواطع"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "21. LVSG تعني:",
+                options: [
+                    "A) Low Voltage System Generator",
+                    "B) Low Voltage Switchgear",
+                    "C) Load Voltage Switch",
+                    "D) Line Voltage System"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "22. القاطع المستخدم للتيارات العالية جدًا في LV هو:",
+                options: [
+                    "A) MCB",
+                    "B) MCCB",
+                    "C) ACB",
+                    "D) RCBO"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "23. أي قاطع يستخدم غالبًا في المنازل؟",
+                options: [
+                    "A) ACB",
+                    "B) MCCB",
+                    "C) MCB",
+                    "D) VCB"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "24. القاطع الذي يحمي من تسرب التيار الأرضي هو:",
+                options: [
+                    "A) MCCB",
+                    "B) ACB",
+                    "C) RCD",
+                    "D) Contactor"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "25. Isolator وظيفته الأساسية:",
+                options: [
+                    "A) الحماية من القصر",
+                    "B) القياس",
+                    "C) الفصل بدون حماية",
+                    "D) التحكم الآلي"
+                ],
+                correctAnswer: 2
+            },
+            // الجزء الثاني: الأسئلة 26-50
+            {
+                question: "26. Icu تعني:",
+                options: [
+                    "A) تيار التشغيل",
+                    "B) القدرة النهائية لقطع تيار القصر",
+                    "C) تيار الذروة",
+                    "D) تيار التسريب"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "27. أهم قيمة تشغيلية فعلية للقاطع هي:",
+                options: [
+                    "A) Icu",
+                    "B) Icm",
+                    "C) Ics",
+                    "D) Icn"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "28. Icw تمثل:",
+                options: [
+                    "A) تيار الذروة",
+                    "B) تيار القصر الدائم",
+                    "C) تحمل القاطع لتيار القصر زمن قصير",
+                    "D) تيار الحمل الكامل"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "29. Icm تشير إلى:",
+                options: [
+                    "A) تيار التشغيل",
+                    "B) تيار الذروة اللحظي",
+                    "C) تيار القصر المستمر",
+                    "D) تيار التسريب"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "30. Icn تستخدم غالبًا مع:",
+                options: [
+                    "A) ACB",
+                    "B) MCCB",
+                    "C) MCB",
+                    "D) VCB"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "31. أقصى جهد تعمل عنده LV Switchgear هو:",
+                options: [
+                    "A) 400 V",
+                    "B) 690 V",
+                    "C) 1000 V",
+                    "D) 11 kV"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "32. MDB تعني:",
+                options: [
+                    "A) Motor Distribution Board",
+                    "B) Main Distribution Board",
+                    "C) Medium Distribution Board",
+                    "D) Main Drive Board"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "33. اللوحة التي تغذي الأحمال النهائية هي:",
+                options: [
+                    "A) MDB",
+                    "B) SMDB",
+                    "C) DB",
+                    "D) PCC"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "34. أي نوع لوحات يسمح بسحب القاطع دون فصل اللوحة كاملة؟",
+                options: [
+                    "A) Fixed",
+                    "B) Outdoor",
+                    "C) Withdrawable",
+                    "D) Indoor"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "35. Form 4 يوفر:",
+                options: [
+                    "A) أقل مستوى أمان",
+                    "B) عزل جزئي",
+                    "C) أعلى مستوى أمان",
+                    "D) بدون عزل"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "36. أفضل مادة للباسبارات من حيث الأداء هي:",
+                options: [
+                    "A) الألمنيوم",
+                    "B) النحاس",
+                    "C) الحديد",
+                    "D) الفولاذ"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "37. Main Busbar وظيفته الأساسية:",
+                options: [
+                    "A) تغذية الأحمال الصغيرة",
+                    "B) ربط وحدات التحكم",
+                    "C) استقبال وتوزيع القدرة الرئيسية",
+                    "D) القياس فقط"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "38. Vertical Busbar يستخدم لـ:",
+                options: [
+                    "A) رفع الجهد",
+                    "B) توزيع التيار على الوحدات الرأسية",
+                    "C) التأريض",
+                    "D) القياس"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "39. Distribution Busbar يوجد عادة:",
+                options: [
+                    "A) عند مصدر التغذية",
+                    "B) داخل وحدات التوزيع الفرعية",
+                    "C) خارج اللوحة",
+                    "D) في المحطة فقط"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "40. Busbar Trunking System هو:",
+                options: [
+                    "A) كابل أرضي",
+                    "B) نظام باسبارات داخل غلاف معدني",
+                    "C) محول تيار",
+                    "D) قاطع"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "41. MV Switchgear يعمل عادة في مدى:",
+                options: [
+                    "A) أقل من 1 kV",
+                    "B) 1–33 kV",
+                    "C) 33–400 kV",
+                    "D) أعلى من 400 kV"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "42. القاطع الأكثر استخدامًا في MV هو:",
+                options: [
+                    "A) ACB",
+                    "B) MCB",
+                    "C) VCB",
+                    "D) RCCB"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "43. RMU تُستخدم في:",
+                options: [
+                    "A) الشبكات الشعاعية",
+                    "B) الشبكات الحلقية",
+                    "C) المنازل",
+                    "D) المصانع الصغيرة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "44. GIS يتميز بـ:",
+                options: [
+                    "A) حجم كبير",
+                    "B) تكلفة منخفضة",
+                    "C) عزل بغاز SF6",
+                    "D) عدم وجود قواطع"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "45. الهدف من SCADA هو:",
+                options: [
+                    "A) القياس فقط",
+                    "B) الحماية فقط",
+                    "C) المراقبة والتحكم عن بعد",
+                    "D) العزل"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "46. التيار الاسمي Ir يُحسب أساسًا لاختيار:",
+                options: [
+                    "A) الكابل فقط",
+                    "B) القاطع",
+                    "C) المحول",
+                    "D) الجهد"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "47. شرط القاطع الصحيح بالنسبة لتيار القصر هو:",
+                options: [
+                    "A) Icu ≤ ISC",
+                    "B) Icu ≥ ISC",
+                    "C) Ics ≤ ISC",
+                    "D) Icw ≤ ISC"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "48. كثافة التيار J تستخدم في حساب:",
+                options: [
+                    "A) القاطع",
+                    "B) المحول",
+                    "C) الباسبار",
+                    "D) الريليه"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "49. Derating Factors تؤثر مباشرة على:",
+                options: [
+                    "A) الجهد",
+                    "B) التيار المسموح للكابل",
+                    "C) التردد",
+                    "D) معامل القدرة"
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "50. الهدف الأساسي من حساب Voltage Drop هو:",
+                options: [
+                    "A) زيادة التيار",
+                    "B) تحسين الحماية",
+                    "C) ضمان جودة التغذية",
+                    "D) اختيار القاطع"
+                ],
+                correctAnswer: 2
+            }
+        ];
+        
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const examPart1 = document.getElementById('examPart1');
+        const examPart2 = document.getElementById('examPart2');
+        const transitionPage = document.getElementById('transitionPage');
+        const resultPage = document.getElementById('resultPage');
+        
+        const userNameInput = document.getElementById('userName');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        const questionContainer = document.getElementById('questionContainer');
+        const questionContainer2 = document.getElementById('questionContainer2');
+        const currentQuestionNum = document.getElementById('currentQuestionNum');
+        const currentQuestionNum2 = document.getElementById('currentQuestionNum2');
+        const progressBar = document.getElementById('progressBar');
+        const progressBar2 = document.getElementById('progressBar2');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn2 = document.getElementById('prevBtn2');
+        const nextBtn2 = document.getElementById('nextBtn2');
+        const timerText = document.getElementById('timerText');
+        const timerText2 = document.getElementById('timerText2');
+        
+        const currentUserName = document.getElementById('currentUserName');
+        const currentUserName2 = document.getElementById('currentUserName2');
+        
+        const transitionMessage = document.getElementById('transitionMessage');
+        const part1Correct = document.getElementById('part1Correct');
+        const part1Score = document.getElementById('part1Score');
+        const successTransition = document.getElementById('successTransition');
+        const failureTransition = document.getElementById('failureTransition');
+        const continueToPart2 = document.getElementById('continueToPart2');
+        const retryPart1 = document.getElementById('retryPart1');
+        const backToLogin = document.getElementById('backToLogin');
+        
+        const finalResultTitle = document.getElementById('finalResultTitle');
+        const finalResultMessage = document.getElementById('finalResultMessage');
+        const finalUserName = document.getElementById('finalUserName');
+        const finalPart1Score = document.getElementById('finalPart1Score');
+        const finalPart2Score = document.getElementById('finalPart2Score');
+        const finalTotalScore = document.getElementById('finalTotalScore');
+        const finalPercentage = document.getElementById('finalPercentage');
+        const finalStatus = document.getElementById('finalStatus');
+        const successResult = document.getElementById('successResult');
+        const failureResult = document.getElementById('failureResult');
+        const restartExam = document.getElementById('restartExam');
+        const newExam = document.getElementById('newExam');
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // إضافة مستمعي الأحداث
+            loginBtn.addEventListener('click', handleLogin);
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+            prevBtn2.addEventListener('click', goToPreviousQuestion2);
+            nextBtn2.addEventListener('click', goToNextQuestion2);
+            continueToPart2.addEventListener('click', goToPart2);
+            retryPart1.addEventListener('click', retryPart1Exam);
+            backToLogin.addEventListener('click', goBackToLogin);
+            restartExam.addEventListener('click', restartFullExam);
+            newExam.addEventListener('click', goToNewExam);
+            
+            // السماح بالدخول باستخدام زر Enter
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+            
+            // تعيين كلمة المرور الافتراضية
+            passwordInput.value = "123";
+            
+            // بدء المؤقت
+            startTimer();
+        });
+        
+        // معالجة تسجيل الدخول
+        function handleLogin() {
+            const userName = userNameInput.value.trim();
+            const password = passwordInput.value;
+            
+            if (!userName) {
+                alert("الرجاء إدخال الاسم الكامل");
+                userNameInput.focus();
+                return;
+            }
+            
+            if (password !== "123") {
+                alert("كلمة المرور غير صحيحة. الرجاء استخدام كلمة المرور: 123");
+                passwordInput.focus();
+                return;
+            }
+            
+            // حفظ اسم المستخدم
+            currentUser = userName;
+            currentUserName.textContent = userName;
+            currentUserName2.textContent = userName;
+            finalUserName.textContent = userName;
+            
+            // إعادة تعيين الإجابات
+            userAnswers = Array(50).fill(null);
+            currentQuestionIndex = 0;
+            currentPart = 1;
+            
+            // الانتقال إلى صفحة الامتحان الجزء الأول
+            loginPage.classList.add('hidden');
+            examPart1.classList.remove('hidden');
+            
+            // عرض السؤال الأول
+            displayQuestion(currentQuestionIndex);
+            
+            // بدء المؤقت
+            startTime = new Date();
+            updateTimer();
+        }
+        
+        // عرض السؤال الحالي
+        function displayQuestion(index) {
+            const question = questions[index];
+            
+            // تحديث رقم السؤال وشريط التقدم
+            if (currentPart === 1) {
+                currentQuestionNum.textContent = index + 1;
+                const progress = ((index + 1) / 25) * 100;
+                progressBar.style.width = `${progress}%`;
+            } else {
+                currentQuestionNum2.textContent = index + 1;
+                const progress = 50 + (((index + 1) - 25) / 25) * 50;
+                progressBar2.style.width = `${progress}%`;
+            }
+            
+            // إنشاء HTML للسؤال
+            let questionHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">سؤال ${index + 1}</div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+            `;
+            
+            // إضافة الخيارات
+            question.options.forEach((option, optionIndex) => {
+                const isSelected = userAnswers[index] === optionIndex;
+                questionHTML += `
+                    <div class="option ${isSelected ? 'selected' : ''}" data-index="${optionIndex}">
+                        <div class="option-label">${String.fromCharCode(65 + optionIndex)}</div>
+                        <div class="option-text">${option}</div>
+                    </div>
+                `;
+            });
+            
+            questionHTML += `</div></div>`;
+            
+            // إضافة إلى الصفحة
+            if (currentPart === 1) {
+                questionContainer.innerHTML = questionHTML;
+            } else {
+                questionContainer2.innerHTML = questionHTML;
+            }
+            
+            // إضافة مستمعي الأحداث للخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const optionIndex = parseInt(this.getAttribute('data-index'));
+                    selectAnswer(index, optionIndex);
+                });
+            });
+            
+            // تحديث حالة أزرار التنقل
+            updateNavigationButtons();
+        }
+        
+        // اختيار إجابة
+        function selectAnswer(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            
+            // تحديث العرض لتمييز الإجابة المختارة
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                const optIndex = parseInt(option.getAttribute('data-index'));
+                if (optIndex === optionIndex) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+            
+            // تمكين زر التالي إذا كان هناك إجابة
+            if (currentPart === 1) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn2.disabled = false;
+            }
+        }
+        
+        // تحديث أزرار التنقل
+        function updateNavigationButtons() {
+            if (currentPart === 1) {
+                // زر السابق
+                prevBtn.disabled = currentQuestionIndex === 0;
+                
+                // زر التالي
+                const isLastQuestion = currentQuestionIndex === 24;
+                nextBtn.textContent = isLastQuestion ? "إنهاء الجزء الأول" : "التالي <i class='fas fa-arrow-left'></i>";
+                nextBtn.disabled = userAnswers[currentQuestionIndex] === null;
+            } else {
+                // زر السابق
+                prevBtn2.disabled = currentQuestionIndex === 25;
+                
+                // زر التالي
+                const isLastQuestion = currentQuestionIndex === 49;
+                nextBtn2.textContent = isLastQuestion ? "إنهاء الامتحان" : "التالي <i class='fas fa-arrow-left'></i>";
+                nextBtn2.disabled = userAnswers[currentQuestionIndex] === null;
+            }
+        }
+        
+        // الانتقال للسؤال السابق
+        function goToPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+            }
+        }
+        
+        function goToPreviousQuestion2() {
+            if (currentQuestionIndex > 25) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+            }
+        }
+        
+        // الانتقال للسؤال التالي
+        function goToNextQuestion() {
+            if (currentQuestionIndex < 24) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+            } else {
+                // انتهاء الجزء الأول
+                finishPart1();
+            }
+        }
+        
+        function goToNextQuestion2() {
+            if (currentQuestionIndex < 49) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+            } else {
+                // انتهاء الجزء الثاني
+                finishExam();
+            }
+        }
+        
+        // إنهاء الجزء الأول
+        function finishPart1() {
+            // حساب الدرجة
+            let correctAnswers = 0;
+            for (let i = 0; i < 25; i++) {
+                if (userAnswers[i] === questions[i].correctAnswer) {
+                    correctAnswers++;
+                }
+            }
+            
+            // تحديث صفحة الانتقال
+            part1Correct.textContent = correctAnswers;
+            part1Score.textContent = `${correctAnswers}/25`;
+            
+            // التحقق من النجاح (20 إجابة صحيحة على الأقل)
+            if (correctAnswers >= 20) {
+                transitionMessage.textContent = "مبروك! لقد نجحت في الجزء الأول ويمكنك الانتقال للجزء الثاني.";
+                successTransition.classList.remove('hidden');
+                failureTransition.classList.add('hidden');
+            } else {
+                transitionMessage.textContent = "للأسف! لم تحصل على الدرجة المطلوبة للانتقال للجزء الثاني.";
+                successTransition.classList.add('hidden');
+                failureTransition.classList.remove('hidden');
+            }
+            
+            // الانتقال لصفحة النتائج
+            examPart1.classList.add('hidden');
+            transitionPage.classList.remove('hidden');
+        }
+        
+        // الانتقال للجزء الثاني
+        function goToPart2() {
+            currentQuestionIndex = 25; // السؤال 26
+            currentPart = 2;
+            
+            transitionPage.classList.add('hidden');
+            examPart2.classList.remove('hidden');
+            
+            displayQuestion(currentQuestionIndex);
+        }
+        
+        // إعادة الجزء الأول
+        function retryPart1Exam() {
+            // إعادة تعيين إجابات الجزء الأول فقط
+            for (let i = 0; i < 25; i++) {
+                userAnswers[i] = null;
+            }
+            
+            currentQuestionIndex = 0;
+            currentPart = 1;
+            
+            transitionPage.classList.add('hidden');
+            examPart1.classList.remove('hidden');
+            
+            displayQuestion(currentQuestionIndex);
+        }
+        
+        // العودة لصفحة الدخول
+        function goBackToLogin() {
+            transitionPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            
+            // إعادة تعيين الحقول
+            userNameInput.value = "";
+            passwordInput.value = "123";
+        }
+        
+        // إنهاء الامتحان الكامل
+        function finishExam() {
+            // حساب درجات الجزء الثاني
+            let part2Correct = 0;
+            for (let i = 25; i < 50; i++) {
+                if (userAnswers[i] === questions[i].correctAnswer) {
+                    part2Correct++;
+                }
+            }
+            
+            // حساب درجات الجزء الأول (معروف سابقاً)
+            let part1Correct = 0;
+            for (let i = 0; i < 25; i++) {
+                if (userAnswers[i] === questions[i].correctAnswer) {
+                    part1Correct++;
+                }
+            }
+            
+            // حساب النتائج النهائية
+            const totalCorrect = part1Correct + part2Correct;
+            const percentage = (totalCorrect / 50) * 100;
+            const isPassed = percentage >= 70;
+            
+            // تحديث صفحة النتائج
+            finalPart1Score.textContent = `${part1Correct}/25`;
+            finalPart2Score.textContent = `${part2Correct}/25`;
+            finalTotalScore.textContent = `${totalCorrect}/50`;
+            finalPercentage.textContent = `${percentage.toFixed(1)}%`;
+            
+            if (isPassed) {
+                finalResultTitle.textContent = "مبروك! لقد نجحت في الامتحان";
+                finalResultMessage.textContent = "تهانينا على إتمام الامتحان بنجاح";
+                finalStatus.textContent = "ناجح";
+                finalStatus.style.color = "#27ae60";
+                successResult.classList.remove('hidden');
+                failureResult.classList.add('hidden');
+            } else {
+                finalResultTitle.textContent = "لم تحقق النجاح في الامتحان";
+                finalResultMessage.textContent = "نأسف لأنك لم تحقق النسبة المطلوبة للنجاح";
+                finalStatus.textContent = "راسب";
+                finalStatus.style.color = "#e74c3c";
+                successResult.classList.add('hidden');
+                failureResult.classList.remove('hidden');
+            }
+            
+            // الانتقال لصفحة النتائج
+            examPart2.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+        }
+        
+        // إعادة الامتحان من البداية
+        function restartFullExam() {
+            // إعادة تعيين جميع الإجابات
+            userAnswers = Array(50).fill(null);
+            currentQuestionIndex = 0;
+            currentPart = 1;
+            
+            resultPage.classList.add('hidden');
+            examPart1.classList.remove('hidden');
+            
+            displayQuestion(currentQuestionIndex);
+            
+            // إعادة ضبط المؤقت
+            startTime = new Date();
+            updateTimer();
+        }
+        
+        // امتحان جديد باسم آخر
+        function goToNewExam() {
+            // إعادة تعيين كل شيء
+            userAnswers = Array(50).fill(null);
+            currentQuestionIndex = 0;
+            currentPart = 1;
+            currentUser = "";
+            
+            resultPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            
+            // إعادة تعيين الحقول
+            userNameInput.value = "";
+            passwordInput.value = "123";
+            userNameInput.focus();
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            // تحديث المؤقت كل ثانية
+            examTimer = setInterval(updateTimer, 1000);
+        }
+        
+        // تحديث المؤقت
+        function updateTimer() {
+            if (!startTime) return;
+            
+            const now = new Date();
+            const diff = now - startTime;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            timerText.textContent = timeString;
+            timerText2.textContent = timeString;
+        }
+        
+        // إيقاف المؤقت
+        function stopTimer() {
+            clearInterval(examTimer);
+        }
+    </script>
+</body>
+</html>
